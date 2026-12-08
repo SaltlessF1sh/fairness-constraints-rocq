@@ -7,11 +7,12 @@ $files = @(
     "verify_p1.v",
     "verify_p2_p3.v",
     "verify_p5.v",
-    "verify_p4.v"
+    "verify_p4.v",
+    "verify_partial_relaxation.v"
 )
 
 Write-Host "================================================================"
-Write-Host "Running Rocq (coqc) Formal Verification for All 7 Problems P1-P7"
+Write-Host "Running Rocq (coqc) Formal Verification (P1-P7 & Partial Relaxation)"
 Write-Host "================================================================"
 
 foreach ($f in $files) {
@@ -31,5 +32,5 @@ foreach ($f in $files) {
 }
 
 Write-Host "`n================================================================"
-Write-Host "ALL 5 ROCQ PROOF FILES (COVERING P1-P7) VERIFIED SUCCESSFULLY!"
+Write-Host "ALL 6 ROCQ PROOF FILES (P1-P7 + PARTIAL RELAXATION) VERIFIED!"
 Write-Host "================================================================"

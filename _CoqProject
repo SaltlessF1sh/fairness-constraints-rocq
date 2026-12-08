@@ -5,3 +5,4 @@ rocq_proofs/verify_p1.v
 rocq_proofs/verify_p2_p3.v
 rocq_proofs/verify_p5.v
 rocq_proofs/verify_p4.v
+rocq_proofs/verify_partial_relaxation.v

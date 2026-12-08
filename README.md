@@ -24,6 +24,25 @@ Our reductions establish that every polynomial-hierarchy membership upper bound 
 
 ---
 
+## Extension: Partial / Selective Constraint Relaxation (Generalized Section 4 / Figure 1)
+
+Beyond resolving P1–P7, this repository also formalizes a complete structural classification of **selective constraint relaxation / constraint pruning** — comparing $\mathbb{F}[\mathcal{C}_1 \land \mathcal{C}_2]$ against $\mathbb{F}[\mathcal{C}_1]$ when retaining a core $\mathcal{C}_1$ and selectively dropping $\mathcal{C}_2$ (generalizing Section 4 / Figure 1 of Cooper & Bousdira, which is the special case $\mathcal{C}_1 = \emptyset$):
+
+- **Machine-Checked Formalization**: [`rocq_proofs/verify_partial_relaxation.v`](rocq_proofs/verify_partial_relaxation.v) — **0 `Admitted`**, **0 axioms (`Closed under the global context`)** for all 14 general theorems and 6 minimal sharp counterexamples.
+- **Bilingual Proofs**: [`docs/partial_constraint_relaxation_en.md`](docs/partial_constraint_relaxation_en.md) (English) and [`docs/partial_constraint_relaxation.md`](docs/partial_constraint_relaxation.md) (Chinese).
+
+| Structural Regime (Retain $\mathcal{C}_1$, Drop $\mathcal{C}_2$) | `Fair↓` | `Fair↑` | `Unfair↓` | `Unfair↑` | `Exist↓` | `Univ↓` | `Exist↑ / Univ↑` | Key Rocq Theorems / Counterexamples |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| **A1. $\mathcal{C}_1$ no-cross, drop pure-$\mathcal{P}$ $\mathcal{C}_2$** | **✓** | ✗ | ✗ | **✓** | **✓** | **✓** | ✗ | `a1_fair_down`, `a1_unfair_up`, `a1_exist_down`, `a1_univ_down` |
+| **A2. $\mathcal{C}_1$ no-cross, drop pure-$\mathcal{N}$ $\mathcal{C}_2$** | **✓** | **✓** | ✗ | ✗ | **✓** | **✓** | ✗ | `a2_fair_down`, `a2_fair_up`, `a2_exist_down`, `a2_univ_down` |
+| **B1. $\mathcal{C}_1$ cross, drop pure-$\mathcal{P}$ $\mathcal{C}_2$ (overlap)** | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | `ce_b1_exist_down_fails`, `ce_b1_univ_down_fails` ($n=4$) |
+| **B2. $\mathcal{C}_1$ cross, drop pure-$\mathcal{N}$ $\mathcal{C}_2$ (overlap)** | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | `ce_b2_exist_down_fails`, `ce_b2_univ_down_fails` ($n=3$) |
+| **C1. $\mathcal{C}_1$ cross, drop pure-$\mathcal{P}$ $\mathcal{C}_2$ (disjoint)** | ✗ *(FTU: ✓)* | ✗ *(FTU: ✓)* | ✗ *(FTU: ✓)* | **✓** | **✓** | **✓** | ✗ *(FTU: ✓)* | `c1_unfair_up`, `c1_ftu_*_invariance`, `c1_exist_down`, `c1_univ_down` |
+| **C2. $\mathcal{C}_1$ cross, drop pure-$\mathcal{N}$ $\mathcal{C}_2$ (disjoint)** | ✗ | ✗\* | ✗ | ✗\* | ✗ | ✗\* | ✗ | `ce_c2_exist_down_fails` ($n=4$), `ce_c2_univ_down_fails` ($n=5$)<br>(\*holds for singleton freeze $|\mathbb{F}_2|=1$: `c2_singleton_*`) |
+| **D. Drop any satisfiable component $K$ disconnected from $V(\kappa)$** | **✓** | **✓** | **✓** | **✓** | **✓** | **✓** | **✓** | `d_component_exact_pi_invariance`, `d_component_*_invariance` |
+
+---
+
 ## Key Proof Techniques
 
 1. **Dual-Rail Feature Encoding & Gate Selector (`P1–P3`)**: Encodes existential/universal QBF assignments via dual-rail pairs $(X_i^+, X_i^-)$ and $(Y_j^+, Y_j^-)$ gated by a selector feature $d$, distinguishing fair vs. unfair PI-explanations across layers (`P1` vs. `P2/P3`).
@@ -43,18 +62,21 @@ fairness-constraints-rocq/
 ├── .gitignore
 ├── run_all_verifications.ps1
 ├── rocq_proofs/
-│   ├── verify_pi2p.v          # P6 & P7 (Pi_2^P-complete, 0 axioms)
-│   ├── verify_p1.v            # P1 (Sigma_3^P-complete)
-│   ├── verify_p2_p3.v         # P2 (Sigma_3^P-complete) & P3 (Pi_3^P-complete)
-│   ├── verify_p5.v            # P5 (Pi_3^P-complete + Constrained FTU)
-│   └── verify_p4.v            # P4 (Pi_4^P-complete + Constrained FTU)
+│   ├── verify_pi2p.v               # P6 & P7 (Pi_2^P-complete, 0 axioms)
+│   ├── verify_p1.v                 # P1 (Sigma_3^P-complete)
+│   ├── verify_p2_p3.v              # P2 (Sigma_3^P-complete) & P3 (Pi_3^P-complete)
+│   ├── verify_p5.v                 # P5 (Pi_3^P-complete + Constrained FTU)
+│   ├── verify_p4.v                 # P4 (Pi_4^P-complete + Constrained FTU)
+│   └── verify_partial_relaxation.v # Selective Constraint Relaxation (0 axioms)
 └── docs/
-    ├── natural_language_proofs_en.md  # Canonical mathematical proof (English)
+    ├── natural_language_proofs_en.md  # Canonical P1-P7 proof (English)
     ├── natural_language_proofs_en.tex # LaTeX source (English, pdfLaTeX)
     ├── natural_language_proofs_en.pdf # Compiled English proof PDF
-    ├── natural_language_proofs.md     # Canonical mathematical proof (Chinese)
+    ├── natural_language_proofs.md     # Canonical P1-P7 proof (Chinese)
     ├── natural_language_proofs.tex    # LaTeX source (Chinese, XeLaTeX)
-    └── natural_language_proofs.pdf    # Compiled Chinese proof PDF
+    ├── natural_language_proofs.pdf    # Compiled Chinese proof PDF
+    ├── partial_constraint_relaxation_en.md # Selective relaxation proof (English)
+    └── partial_constraint_relaxation.md    # Selective relaxation proof (Chinese)
 ```
 
 ---
@@ -76,4 +98,4 @@ coq_makefile -f _CoqProject -o Makefile && make
 powershell -ExecutionPolicy Bypass -File .\run_all_verifications.ps1
 ```
 
-Both workflows compile all 5 `.v` files cleanly with exit code `0`, check for any `Admitted`/`admit`/`Abort`, and execute `Print Assumptions` at the end of each proof file.
+Both workflows compile all 6 `.v` files cleanly with exit code `0`, check for any `Admitted`/`admit`/`Abort`, and execute `Print Assumptions` at the end of each proof file.
